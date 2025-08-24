@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>To-Do List</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f0f0f0; display: flex; justify-content: center; padding: 50px; }
+    .todo { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); width: 300px; }
+    h2 { margin-bottom: 20px; text-align: center; }
+    input { width: 70%; padding: 10px; }
+    button { padding: 10px; background: #4f46e5; color: white; border: none; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    ul { list-style: none; padding: 0; }
+    li { padding: 8px; margin: 5px 0; background: #f9f9f9; display: flex; justify-content: space-between; border-radius: 5px; }
+    li.completed { text-decoration: line-through; color: gray; }
+  </style>
+</head>
+<body>
+  <div class="todo">
+    <h2>To-Do List</h2>
+    <input type="text" id="task" placeholder="Add task...">
+    <button onclick="addTask()">Add</button>
+    <ul id="list"></ul>
+  </div>
+<script>
+  function addTask(){
+    let task = document.getElementById('task').value;
+    if(task === '') return;
+    let li = document.createElement('li');
+    li.innerHTML = task + " <span onclick='remove(this)' style='cursor:pointer;color:red'>X</span>";
+    li.onclick = function(){ this.classList.toggle('completed'); }
+    document.getElementById('list').appendChild(li);
+    document.getElementById('task').value = '';
+  }
+  function remove(el){ el.parentElement.remove(); }
+</script>
+</body>
+</html>

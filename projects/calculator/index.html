@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; }
+    .calc { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    input { width: 100%; padding: 10px; margin-bottom: 10px; text-align: right; font-size: 18px; }
+    button { width: 23%; padding: 15px; margin: 1%; font-size: 16px; border: none; border-radius: 5px; cursor: pointer; background: #4f46e5; color: white; }
+    button:hover { background: #4338ca; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <input type="text" id="result" readonly>
+    <div>
+      <button onclick="clearResult()">C</button>
+      <button onclick="appendValue('/')">/</button>
+      <button onclick="appendValue('*')">*</button>
+      <button onclick="deleteLast()">DEL</button>
+    </div>
+    <div>
+      <button onclick="appendValue('7')">7</button>
+      <button onclick="appendValue('8')">8</button>
+      <button onclick="appendValue('9')">9</button>
+      <button onclick="appendValue('-')">-</button>
+    </div>
+    <div>
+      <button onclick="appendValue('4')">4</button>
+      <button onclick="appendValue('5')">5</button>
+      <button onclick="appendValue('6')">6</button>
+      <button onclick="appendValue('+')">+</button>
+    </div>
+    <div>
+      <button onclick="appendValue('1')">1</button>
+      <button onclick="appendValue('2')">2</button>
+      <button onclick="appendValue('3')">3</button>
+      <button onclick="calculate()">=</button>
+    </div>
+    <div>
+      <button onclick="appendValue('0')">0</button>
+      <button onclick="appendValue('.')">.</button>
+    </div>
+  </div>
+<script>
+  function appendValue(val){ document.getElementById('result').value += val; }
+  function clearResult(){ document.getElementById('result').value = ''; }
+  function deleteLast(){ let res = document.getElementById('result'); res.value = res.value.slice(0,-1); }
+  function calculate(){ let res = document.getElementById('result'); try { res.value = eval(res.value); } catch { res.value = 'Error'; } }
+</script>
+</body>
+</html>
